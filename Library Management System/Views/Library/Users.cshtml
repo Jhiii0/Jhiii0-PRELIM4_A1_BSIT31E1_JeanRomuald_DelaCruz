@@ -1,0 +1,46 @@
+﻿@using LibraryManagementSystem.Models
+@model List<User>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="container mt-4">
+
+    @foreach (var user in Model)
+    {
+        <h3>Borrower: @user.Username</h3>
+        <table class="table table-bordered table-striped mt-2 mb-5">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                    <th>Date Borrowed</th>
+                    <th>Date Returned</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in user.BorrowedBooks)
+                {
+                    <tr>
+                        <td>@book.Title</td>
+                        <td>@book.Author</td>
+                        <td>@book.Genre</td>
+                        <td>@book.DateBorrowed.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            @if (book.DateReturned.HasValue)
+                            {
+                                @book.DateReturned.Value.ToString("yyyy-MM-dd")
+                            }
+                            else
+                            {
+                                @Html.Raw("-")
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
